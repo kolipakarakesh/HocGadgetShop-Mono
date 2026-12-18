@@ -1,0 +1,109 @@
+<div class="mx-3 my-2">
+  <h1>Inventory</h1>
+</div>
+
+<div class="row mx-3">
+  <form class="row gx-3 gy-2 align-items-end" (ngSubmit)="onSubmit()" novalidate>
+    <div class="row">
+      <!-- Product Id -->
+      <div class="col-sm-3">
+        <label class="form-label">Product Id</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="1001"
+          [(ngModel)]="inventoryData.productId"
+          name="productId"
+        />
+      </div>
+
+      <!-- Product Name -->
+      <div class="col-sm-3">
+        <label class="form-label">Product Name</label>
+        <select class="form-select" [(ngModel)]="inventoryData.productName" name="productName">
+          <option selected disabled value="">Choose...</option>
+          <option value="Earphones">Earphones</option>
+          <option value="Mobiles">Mobiles</option>
+          <option value="Playstation">Playstation</option>
+        </select>
+      </div>
+
+      <!-- Quantity Available -->
+      <div class="col-sm-3">
+        <label class="form-label">Quantity Available</label>
+        <input
+          type="number"
+          class="form-control"
+          value="0"
+          [(ngModel)]="inventoryData.availableQty"
+          name="availableQty"
+        />
+      </div>
+
+      <!-- Reorder Point -->
+      <div class="col-sm-3">
+        <label class="form-label">Reorder Point</label>
+        <input
+          type="number"
+          class="form-control"
+          value="0"
+          [(ngModel)]="inventoryData.reorderPoint"
+          name="reorderPoint"
+        />
+      </div>
+    </div>
+
+    <div class="col-auto mt-3">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</div>
+
+<!-- Inventory Details Table -->
+<div class="mx-3 mt-4">
+  <h5 class="mb-3">Inventory Details</h5>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Product Id</th>
+        <th>Product Name</th>
+        <th>Stock Available</th>
+        <th>Reorder Point</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fw-bold">234</td>
+        <td>Earphones</td>
+        <td>23</td>
+        <td>43</td>
+        <td>
+          <button type="button" class="btn btn-primary me-2">Edit</button>
+          <button type="button" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="fw-bold">35445</td>
+        <td>Mobiles</td>
+        <td>676</td>
+        <td>5454</td>
+        <td>
+          <button type="button" class="btn btn-primary me-2">Edit</button>
+          <button type="button" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="fw-bold">45351</td>
+        <td>Playstation</td>
+        <td>789</td>
+        <td>520</td>
+        <td>
+          <button type="button" class="btn btn-primary me-2">Edit</button>
+          <button type="button" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
