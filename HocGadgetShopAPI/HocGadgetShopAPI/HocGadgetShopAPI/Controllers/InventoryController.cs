@@ -32,7 +32,7 @@ namespace HocGadgetShopAPI.Controllers
             sqlCommand.ExecuteNonQuery();
             connection.Close();
 
-            return Ok("Inventory Details Saved Successfully");
+            return Ok();
         }
     }
 }
