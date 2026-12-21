@@ -35,7 +35,7 @@
           type="number"
           class="form-control"
           value="0"
-          [(ngModel)]="inventoryData.QtyAvailable"
+          [(ngModel)]="inventoryData.qtyAvailable"
           name="availableQty"
         />
       </div>
@@ -74,7 +74,19 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
+      <tr *ngFor="let inventory of inventoryDetails">
+        <th scope="row">{{ inventory.productId }}</th>
+        <td>{{ inventory.productName }}</td>
+        <td>{{ inventory.qtyAvailable }}</td>
+        <td>{{ inventory.reorderPoint }}</td>
+        <td>
+          <button type="button" class="btn btn-primary me-2">Edit</button>
+          <button type="button" class="btn btn-danger" (click)="openDeleteConfirm(inventory)">
+            Delete
+          </button>
+        </td>
+      </tr>
+      <!-- <tr>
         <td class="fw-bold">234</td>
         <td>Earphones</td>
         <td>23</td>
@@ -103,7 +115,57 @@
           <button type="button" class="btn btn-primary me-2">Edit</button>
           <button type="button" class="btn btn-danger">Delete</button>
         </td>
-      </tr>
+      </tr> -->
     </tbody>
   </table>
+</div>
+
+<!-- Delete Confirmation Modal (Bootstrap, Angular state-driven) -->
+<div
+  *ngIf="showDeleteModal"
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Delete</h5>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="cancelDelete()"
+          [disabled]="isDeleting"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="mb-1">Are you sure you want to permanently delete this record?</p>
+        <p class="fw-bold mb-0" *ngIf="selectedInventory">
+          Product: {{ selectedInventory.productName }} (ProductID:
+          {{ selectedInventory.productId }})
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancelDelete()"
+          [disabled]="isDeleting"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="confirmDelete()"
+          [disabled]="isDeleting"
+        >
+          {{ isDeleting ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
 </div>
