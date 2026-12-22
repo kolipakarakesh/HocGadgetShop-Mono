@@ -20,6 +20,8 @@ export class InventoryComponent implements OnInit {
     reorderPoint: 0,
   };
 
+  disableProductId = false;
+
   inventoryDetails: any[] = [];
 
   apiUrl = 'https://localhost:7108/api/Inventory';
@@ -43,6 +45,13 @@ export class InventoryComponent implements OnInit {
       },
       error: (e) => console.error('GET error:', e),
     });
+    this.inventoryData = {
+      productId: '',
+      productName: '',
+      qtyAvailable: 0,
+      reorderPoint: 0,
+    };
+    this.disableProductId = false;
   }
 
   onSubmit(): void {
@@ -52,18 +61,34 @@ export class InventoryComponent implements OnInit {
     //     'Content-Type': 'application/json',
     //   }),
     // };
-    this.httpClient.post(this.apiUrl, this.inventoryData).subscribe({
-      next: (v) => {
-        console.log('POST success', v);
-      },
-      error: (e) => {
-        console.log('POST error', e);
-      },
-      complete: () => {
-        alert('Form submitted successfully : ' + JSON.stringify(this.inventoryData));
-        //this.getInventoryDetails(); // refresh table
-      },
-    });
+
+    if (this.disableProductId == true) {
+      this.httpClient.put(this.apiUrl, this.inventoryData).subscribe({
+        next: (v) => {
+          console.log('PUT success', v);
+        },
+        error: (e) => {
+          console.log('PUT error', e);
+        },
+        complete: () => {
+          alert('Form updated successfully : ' + JSON.stringify(this.inventoryData));
+          this.getInventoryDetails(); // refresh table
+        },
+      });
+    } else {
+      this.httpClient.post(this.apiUrl, this.inventoryData).subscribe({
+        next: (v) => {
+          console.log('POST success', v);
+        },
+        error: (e) => {
+          console.log('POST error', e);
+        },
+        complete: () => {
+          alert('Form submitted successfully : ' + JSON.stringify(this.inventoryData));
+          this.getInventoryDetails(); // refresh table
+        },
+      });
+    }
   }
 
   // Open confirmation modal
@@ -103,5 +128,12 @@ export class InventoryComponent implements OnInit {
         alert('Unable to delete record. Please try again.');
       },
     });
+  }
+  populateFormForEdit(inventory: any) {
+    this.inventoryData.productId = inventory.productId;
+    this.inventoryData.productName = inventory.productName;
+    this.inventoryData.qtyAvailable = inventory.qtyAvailable;
+    this.inventoryData.reorderPoint = inventory.reorderPoint;
+    this.disableProductId = true;
   }
 }
