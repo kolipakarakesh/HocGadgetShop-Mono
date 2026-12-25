@@ -20,18 +20,22 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <th scope="row">1250</th>
-        <td>Rahul Dixit</td>
-        <td>rahul.dixit5200gmail.com</td>
-        <td>9876543210</td>
-        <td>2024-07-02</td>
+      <tr *ngFor="let customer of customer_Details">
+        <th scope="row">{{ customer.customerId }}</th>
+        <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.phoneNumber }}</td>
+        <td>{{ customer.registrationDate | date: 'yyyy-MM-dd' }}</td>
         <td>
-          <button type="button" class="btn btn-primary me-2">Edit</button>
-          <button type="button" class="btn btn-danger">Delete</button>
+          <button type="button" class="btn btn-primary me-2" (click)="openEditDialogBox(customer)">
+            Edit
+          </button>
+          <button type="button" class="btn btn-danger" (click)="openDeleteConfirm(customer)">
+            Delete
+          </button>
         </td>
       </tr>
-      <tr>
+      <!-- <tr>
         <th scope="row">1250</th>
         <td>Ayesha Tripathi</td>
         <td>ayesha.tripathi434343gmail.com</td>
@@ -52,7 +56,56 @@
           <button type="button" class="btn btn-primary me-2">Edit</button>
           <button type="button" class="btn btn-danger">Delete</button>
         </td>
-      </tr>
+      </tr> -->
     </tbody>
   </table>
+</div>
+
+<!-- Delete Confirmation Modal (Bootstrap, Angular state-driven) -->
+<div
+  *ngIf="showDeleteModal"
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Delete</h5>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="cancelDelete()"
+          [disabled]="isDeleting"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="mb-1">Are you sure you want to permanently delete this record?</p>
+        <p class="fw-bold mb-0" *ngIf="selectedCustomer">
+          Customer: (CustomerID: {{ selectedCustomer.customerId }})
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancelDelete()"
+          [disabled]="isDeleting"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="confirmDelete()"
+          [disabled]="isDeleting"
+        >
+          {{ isDeleting ? 'Deleting...' : 'Delete' }}
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

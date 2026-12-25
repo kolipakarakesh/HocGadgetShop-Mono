@@ -56,7 +56,7 @@ namespace HocGadgetShopAPI.Controllers
                             customerDtoRequest.FirstName = Convert.ToString(reader["FirstName"]);
                             customerDtoRequest.LastName = Convert.ToString(reader["LastName"]);
                             customerDtoRequest.PhoneNumber = Convert.ToString(reader["PhoneNumber"]);
-                            customerDtoRequest.RegistrationDate = Convert.ToDateTime(reader["RegistrationDate"]);
+                            customerDtoRequest.RegistrationDate = Convert.ToString(reader["RegistrationDate"]);
                             customerDtoRequest.Email = Convert.ToString(reader["Email"]);
                             response.Add(customerDtoRequest);
                         }
