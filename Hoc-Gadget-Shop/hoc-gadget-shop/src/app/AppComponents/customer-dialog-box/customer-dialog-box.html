@@ -1,12 +1,49 @@
 <div class="row mx-3 py-3">
   <h5>Customer</h5>
-  <form>
+  <form (ngSubmit)="onSubmit()">
     <div class="row py-3">
       <div class="col">
-        <input type="text" class="form-control" placeholder="First name" aria-label="First name" />
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Customer Id"
+          aria-label="Customer Id"
+          [(ngModel)]="customerDetails.CustomerId"
+          name="CustomerId"
+          [disabled]="disableCusIdInput"
+        />
       </div>
       <div class="col">
-        <input type="text" class="form-control" placeholder="Last name" aria-label="Last name" />
+        <input
+          type="date"
+          class="form-control"
+          placeholder="Registration Date"
+          aria-label="Registration Date"
+          [(ngModel)]="customerDetails.RegistrationDate"
+          name="RegistrationDate"
+        />
+      </div>
+    </div>
+    <div class="row py-3">
+      <div class="col">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="First name"
+          aria-label="First name"
+          [(ngModel)]="customerDetails.FirstName"
+          name="FirstName"
+        />
+      </div>
+      <div class="col">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Last name"
+          aria-label="Last name"
+          [(ngModel)]="customerDetails.LastName"
+          name="LastName"
+        />
       </div>
     </div>
 
@@ -17,27 +54,26 @@
           class="form-control"
           placeholder="Phone Number"
           aria-label="Phone Number"
+          [(ngModel)]="customerDetails.PhoneNumber"
+          name="PhoneNumber"
         />
       </div>
+
       <div class="col">
         <input
           type="text"
           class="form-control"
-          placeholder="Registration Date"
-          aria-label="Registration Date"
+          placeholder="Email"
+          aria-label="Email"
+          [(ngModel)]="customerDetails.Email"
+          name="Email"
         />
-      </div>
-    </div>
-
-    <div class="row py-3">
-      <div class="col">
-        <input type="text" class="form-control" placeholder="Email" aria-label="Email" />
       </div>
     </div>
 
     <div class="row pt-2">
       <div class="col-auto">
-        <button type="submit" class="btn btn-primary">Add</button>
+        <button type="submit" class="btn btn-primary">{{ btnTxt }}</button>
       </div>
     </div>
   </form>
