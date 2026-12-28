@@ -16,54 +16,52 @@ export class CustomerComponent implements OnInit {
   apiUrl = 'https://localhost:7108/api/Customer';
   cdr = inject(ChangeDetectorRef);
 
-  // Modal state
   showDeleteModal = false;
   selectedCustomer: any = null;
   isDeleting = false;
-
-  openCustDialog() {
-    (document.activeElement as HTMLElement)?.blur(); //some warning removed purpose i used these line
-    this.modalService.open(CustomerDialogBox).result.then((data) => {
-      if (data.event === 'closed') {
-        this.getCustomerData();
-      }
-    });
-  }
   customer_Details: any;
 
   ngOnInit() {
     this.getCustomerData();
   }
 
-  getCustomerData(): void {
-    this.httpClient.get(this.apiUrl, this.customer_Details).subscribe((result) => {
-      this.customer_Details = result;
-      this.cdr.detectChanges();
-      console.log(result);
+  openCustDialog() {
+    (document.activeElement as HTMLElement)?.blur(); // fix aria-hidden warning
+    const modalRef = this.modalService.open(CustomerDialogBox);
+    modalRef.closed.subscribe(() => {
+      this.getCustomerData();
     });
   }
 
-  // Open confirmation modal
+  getCustomerData(): void {
+    this.httpClient.get<any[]>(this.apiUrl).subscribe({
+      next: (result) => {
+        this.customer_Details = result;
+        this.cdr.detectChanges();
+        console.log(result);
+      },
+      error: (err) => {
+        console.error('GET error:', err);
+      },
+    });
+  }
+
   openDeleteConfirm(customer: any): void {
     this.selectedCustomer = customer;
     this.showDeleteModal = true;
   }
 
-  // Cancel button
   cancelDelete(): void {
-    if (this.isDeleting) return; // do not allow close while API running
+    if (this.isDeleting) return;
     this.showDeleteModal = false;
     this.selectedCustomer = null;
   }
 
-  // Confirm delete
   confirmDelete(): void {
     if (!this.selectedCustomer || this.isDeleting) return;
 
     const customerId = this.selectedCustomer.customerId;
     this.isDeleting = true;
-
-    // Backend expects queryhttps://localhost:7108/api/Customer?CustomerId=1002
 
     const deleteUrl = `${this.apiUrl}?customerId=${customerId}`;
 
@@ -73,7 +71,7 @@ export class CustomerComponent implements OnInit {
         this.isDeleting = false;
         this.showDeleteModal = false;
         this.selectedCustomer = null;
-        this.getCustomerData(); // refresh table
+        this.getCustomerData();
       },
       error: (e) => {
         console.error('DELETE error:', e);
@@ -82,7 +80,9 @@ export class CustomerComponent implements OnInit {
       },
     });
   }
+
   openEditDialogBox(customer: any) {
+    (document.activeElement as HTMLElement)?.blur(); // fix aria-hidden warning
     const modalRef = this.modalService.open(CustomerDialogBox);
     modalRef.componentInstance.customer = {
       CustomerId: customer.customerId,
@@ -92,10 +92,8 @@ export class CustomerComponent implements OnInit {
       RegistratinDate: customer.registrationDate,
       Email: customer.email,
     };
-    modalRef.result.then((data) => {
-      if (data.event == 'closed') {
-        this.getCustomerData();
-      }
+    modalRef.closed.subscribe(() => {
+      this.getCustomerData();
     });
   }
 }
